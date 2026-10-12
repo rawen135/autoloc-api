@@ -1,0 +1,403 @@
+{
+  "info": {
+    "name": "AutoLoc - CRUD Client, Agence et Véhicule",
+    "description": "Collection de validation en classe. Exécuter dans l'ordre : elle crée ses propres données de test, teste GET/POST/PUT/DELETE, puis supprime uniquement les enregistrements créés par la collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081/autoloc"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Agence (préparation du véhicule)",
+      "item": [
+        {
+          "name": "POST - Créer l'agence de test",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const stamp = Date.now().toString();",
+                  "pm.collectionVariables.set('agenceTestNom', `Agence Postman ${stamp}`);",
+                  "pm.collectionVariables.set('agenceTestTelephone', `21${stamp.slice(-6)}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - agence créée', () => pm.response.to.have.status(200));",
+                  "const agence = pm.response.json();",
+                  "pm.expect(agence.idAgence).to.exist;",
+                  "pm.collectionVariables.set('agenceId', String(agence.idAgence));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"{{agenceTestNom}}\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Adresse de test Postman\",\n  \"telephone\": \"{{agenceTestTelephone}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/agences/addAgence"
+          }
+        },
+        {
+          "name": "GET - Lister les agences",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - liste des agences', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/agences/getAgences"
+          }
+        },
+        {
+          "name": "GET - Récupérer l'agence de test par ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - agence trouvée', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().idAgence).to.eql(Number(pm.collectionVariables.get('agenceId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/agences/getAgenceId/{{agenceId}}"
+          }
+        },
+        {
+          "name": "PUT - Modifier l'agence de test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - agence modifiée', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().idAgence).to.eql(Number(pm.collectionVariables.get('agenceId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idAgence\": {{agenceId}},\n  \"nom\": \"Agence Postman modifiée\",\n  \"ville\": \"Sousse\",\n  \"adresse\": \"Adresse de test modifiée\",\n  \"telephone\": \"{{agenceTestTelephone}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/agences/updateAgence"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Véhicule (nécessite l'agence de test)",
+      "item": [
+        {
+          "name": "POST - Créer le véhicule de test",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('vehiculeTestImmatriculation', `PM-${Date.now().toString().slice(-8)}`);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - véhicule créé', () => pm.response.to.have.status(200));",
+                  "const vehicule = pm.response.json();",
+                  "pm.expect(vehicule.idVehicule).to.exist;",
+                  "pm.collectionVariables.set('vehiculeId', String(vehicule.idVehicule));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"{{vehiculeTestImmatriculation}}\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 75.00,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/vehicules/addVehicule"
+          }
+        },
+        {
+          "name": "GET - Lister les véhicules",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - liste des véhicules', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/vehicules/getVehicules"
+          }
+        },
+        {
+          "name": "GET - Récupérer le véhicule de test par ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - véhicule trouvé', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().idVehicule).to.eql(Number(pm.collectionVariables.get('vehiculeId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/vehicules/getVehiculeId/{{vehiculeId}}"
+          }
+        },
+        {
+          "name": "PUT - Modifier le véhicule de test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - véhicule modifié', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().idVehicule).to.eql(Number(pm.collectionVariables.get('vehiculeId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idVehicule\": {{vehiculeId}},\n  \"immatriculation\": \"{{vehiculeTestImmatriculation}}\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris modifiée\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 80.00,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": {{agenceId}}\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/vehicules/updateVehicule"
+          }
+        },
+        {
+          "name": "DELETE - Supprimer le véhicule de test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - véhicule supprimé', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.unset('vehiculeId');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/vehicules/deleteVehicule/{{vehiculeId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Agence (nettoyage après véhicule)",
+      "item": [
+        {
+          "name": "DELETE - Supprimer l'agence de test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - agence supprimée', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.unset('agenceId');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/agences/deleteAgence/{{agenceId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Client (CRUD existant, inchangé)",
+      "item": [
+        {
+          "name": "POST - Créer un client de test",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const stamp = Date.now().toString();",
+                  "pm.collectionVariables.set('clientTestEmail', `autoloc.${stamp}@example.test`);",
+                  "pm.collectionVariables.set('clientTestPermis', `PM-${stamp}`);",
+                  "pm.collectionVariables.set('clientTestDate', new Date().toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - client créé', () => pm.response.to.have.status(200));",
+                  "const client = pm.response.json();",
+                  "pm.expect(client.idClient).to.exist;",
+                  "pm.collectionVariables.set('clientId', String(client.idClient));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Postman\",\n  \"prenom\": \"ClientTest\",\n  \"email\": \"{{clientTestEmail}}\",\n  \"telephone\": \"20000001\",\n  \"numPermis\": \"{{clientTestPermis}}\",\n  \"dateInscription\": \"{{clientTestDate}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/clients/addClient"
+          }
+        },
+        {
+          "name": "GET - Lister les clients",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - liste des clients', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/clients/getClients"
+          }
+        },
+        {
+          "name": "GET - Récupérer le client de test par ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - client trouvé', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().idClient).to.eql(Number(pm.collectionVariables.get('clientId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/clients/getClientId/{{clientId}}"
+          }
+        },
+        {
+          "name": "PUT - Modifier le client de test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - client modifié', () => pm.response.to.have.status(200));",
+                  "pm.expect(pm.response.json().idClient).to.eql(Number(pm.collectionVariables.get('clientId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idClient\": {{clientId}},\n  \"nom\": \"Postman\",\n  \"prenom\": \"ClientModifie\",\n  \"email\": \"{{clientTestEmail}}\",\n  \"telephone\": \"20000002\",\n  \"numPermis\": \"{{clientTestPermis}}\",\n  \"dateInscription\": \"{{clientTestDate}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/clients/updateClient"
+          }
+        },
+        {
+          "name": "DELETE - Supprimer le client de test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 - client supprimé', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.unset('clientId');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/clients/deleteClient/{{clientId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
