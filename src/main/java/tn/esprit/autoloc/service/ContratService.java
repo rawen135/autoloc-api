@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.repository.ContratRepository;
@@ -8,9 +8,9 @@ import tn.esprit.autoloc.repository.ContratRepository;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ContratService implements IContratService {
-    @Autowired
-    ContratRepository contratRepo;
+    private final ContratRepository contratRepo;
 
     @Override
     public List<Contrat> retrieveAllContrats() {

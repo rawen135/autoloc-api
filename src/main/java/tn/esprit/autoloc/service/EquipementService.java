@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.repository.EquipementRepository;
@@ -8,9 +8,9 @@ import tn.esprit.autoloc.repository.EquipementRepository;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class EquipementService implements IEquipementService {
-    @Autowired
-    EquipementRepository equipementRepo;
+    private final EquipementRepository equipementRepo;
 
     @Override
     public List<Equipement> retrieveAllEquipements() {

@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.repository.PaiementRepository;
@@ -8,9 +8,9 @@ import tn.esprit.autoloc.repository.PaiementRepository;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class PaiementService implements IPaiementService {
-    @Autowired
-    PaiementRepository paiementRepo;
+    private final PaiementRepository paiementRepo;
 
     @Override
     public List<Paiement> retrieveAllPaiements() {

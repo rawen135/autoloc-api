@@ -1,8 +1,9 @@
 package tn.esprit.autoloc.repository;
 
+import org.springframework.stereotype.Repository;
 import org.springframework.data.repository.CrudRepository;
 import tn.esprit.autoloc.domain.Client;
 
-public interface ClientRepository extends CrudRepository<Client, Long>
-{
+@Repository
+public interface ClientRepository extends CrudRepository<Client, Long> {
 }

@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.repository.agenceRepository;
@@ -8,9 +8,9 @@ import tn.esprit.autoloc.repository.agenceRepository;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class AgenceService implements IagenceService {
-    @Autowired
-    agenceRepository agenceRepo;
+    private final agenceRepository agenceRepo;
 
     @Override
     public List<Agence> retrieveAllAgences() {
