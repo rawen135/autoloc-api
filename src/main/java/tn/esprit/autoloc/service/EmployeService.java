@@ -29,7 +29,12 @@ public class EmployeService implements IEmployeService {
 
     @Override
     public Employe retrieveEmploye(Long idEmploye) {
-        return employeRepo.findById(idEmploye).orElse(null);
+        return retrieveById(idEmploye);
+    }
+
+    @Override
+    public Employe retrieveById(Long id) {
+        return employeRepo.findById(id).orElse(null);
     }
 
     @Override

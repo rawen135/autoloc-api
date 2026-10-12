@@ -9,6 +9,7 @@ public interface IEquipementService {
     Equipement addEquipement(Equipement e);
     Equipement updateEquipement(Equipement e);
     Equipement retrieveEquipement(Long idEquipement);
+    Equipement retrieveById(Long id);
     void removeEquipement(Long idEquipement);
     List<Equipement> addEquipements(List<Equipement> equipements);
 }

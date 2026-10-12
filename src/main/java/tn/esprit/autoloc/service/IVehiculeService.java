@@ -9,6 +9,7 @@ public interface IVehiculeService {
     Vehicule addVehicule(Vehicule v);
     Vehicule updateVehicule(Vehicule v);
     Vehicule retrieveVehicule(Long idVehicule);
+    Vehicule retrieveById(Long id);
     void removeVehicule(Long idVehicule);
     List<Vehicule> addVehicules(List<Vehicule> vehicules);
 }

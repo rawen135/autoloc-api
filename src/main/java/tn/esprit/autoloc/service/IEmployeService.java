@@ -9,6 +9,7 @@ public interface IEmployeService {
     Employe addEmploye(Employe e);
     Employe updateEmploye(Employe e);
     Employe retrieveEmploye(Long idEmploye);
+    Employe retrieveById(Long id);
     void removeEmploye(Long idEmploye);
     List<Employe> addEmployes(List<Employe> employes);
 }

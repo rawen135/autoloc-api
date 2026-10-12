@@ -9,6 +9,7 @@ public interface IContratService {
     Contrat addContrat(Contrat c);
     Contrat updateContrat(Contrat c);
     Contrat retrieveContrat(Long idContrat);
+    Contrat retrieveById(Long id);
     void removeContrat(Long idContrat);
     List<Contrat> addContrats(List<Contrat> contrats);
 }

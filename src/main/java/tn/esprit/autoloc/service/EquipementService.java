@@ -29,7 +29,12 @@ public class EquipementService implements IEquipementService {
 
     @Override
     public Equipement retrieveEquipement(Long idEquipement) {
-        return equipementRepo.findById(idEquipement).orElse(null);
+        return retrieveById(idEquipement);
+    }
+
+    @Override
+    public Equipement retrieveById(Long id) {
+        return equipementRepo.findById(id).orElse(null);
     }
 
     @Override

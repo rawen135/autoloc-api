@@ -29,7 +29,12 @@ public class VehiculeService implements IVehiculeService {
 
     @Override
     public Vehicule retrieveVehicule(Long idVehicule) {
-        return vehiculeRepo.findById(idVehicule).orElse(null);
+        return retrieveById(idVehicule);
+    }
+
+    @Override
+    public Vehicule retrieveById(Long id) {
+        return vehiculeRepo.findById(id).orElse(null);
     }
 
     @Override

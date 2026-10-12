@@ -29,7 +29,12 @@ public class ReservationService implements IReservationService {
 
     @Override
     public Reservation retrieveReservation(Long idReservation) {
-        return reservationRepo.findById(idReservation).orElse(null);
+        return retrieveById(idReservation);
+    }
+
+    @Override
+    public Reservation retrieveById(Long id) {
+        return reservationRepo.findById(id).orElse(null);
     }
 
     @Override

@@ -9,6 +9,7 @@ public interface IPaiementService {
     Paiement addPaiement(Paiement p);
     Paiement updatePaiement(Paiement p);
     Paiement retrievePaiement(Long idPaiement);
+    Paiement retrieveById(Long id);
     void removePaiement(Long idPaiement);
     List<Paiement> addPaiements(List<Paiement> paiements);
 }

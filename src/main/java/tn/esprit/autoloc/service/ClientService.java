@@ -29,9 +29,12 @@ public class ClientService implements IclientService{
 
     @Override
     public Client retrieveClient(Long idClient) {
+        return retrieveById(idClient);
+    }
 
-        return clRepo.findById(idClient).orElse(null);
-
+    @Override
+    public Client retrieveById(Long id) {
+        return clRepo.findById(id).orElse(null);
     }
 
     @Override

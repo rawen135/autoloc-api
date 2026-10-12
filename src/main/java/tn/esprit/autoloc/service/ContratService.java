@@ -29,7 +29,12 @@ public class ContratService implements IContratService {
 
     @Override
     public Contrat retrieveContrat(Long idContrat) {
-        return contratRepo.findById(idContrat).orElse(null);
+        return retrieveById(idContrat);
+    }
+
+    @Override
+    public Contrat retrieveById(Long id) {
+        return contratRepo.findById(id).orElse(null);
     }
 
     @Override

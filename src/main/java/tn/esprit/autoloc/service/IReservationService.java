@@ -9,6 +9,7 @@ public interface IReservationService {
     Reservation addReservation(Reservation r);
     Reservation updateReservation(Reservation r);
     Reservation retrieveReservation(Long idReservation);
+    Reservation retrieveById(Long id);
     void removeReservation(Long idReservation);
     List<Reservation> addReservations(List<Reservation> reservations);
 }

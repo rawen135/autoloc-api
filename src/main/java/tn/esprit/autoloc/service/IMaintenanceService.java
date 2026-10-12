@@ -9,6 +9,7 @@ public interface IMaintenanceService {
     Maintenance addMaintenance(Maintenance m);
     Maintenance updateMaintenance(Maintenance m);
     Maintenance retrieveMaintenance(Long idMaintenance);
+    Maintenance retrieveById(Long id);
     void removeMaintenance(Long idMaintenance);
     List<Maintenance> addMaintenances(List<Maintenance> maintenances);
 }

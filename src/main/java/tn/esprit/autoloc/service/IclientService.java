@@ -9,6 +9,7 @@ public interface IclientService {
     Client addClient(Client c);
     Client updateClient(Client c);
     Client retrieveClient(Long idClient);
+    Client retrieveById(Long id);
     void removeClient(Long idClient);
     List<Client> addClients(List<Client> clients);
 }

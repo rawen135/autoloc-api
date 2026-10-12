@@ -9,6 +9,7 @@ public interface IagenceService {
     Agence addAgence(Agence a);
     Agence updateAgence(Agence a);
     Agence retrieveAgence(Long idAgence);
+    Agence retrieveById(Long id);
     void removeAgence(Long idAgence);
     List<Agence> addAgences(List<Agence> agences);
 }

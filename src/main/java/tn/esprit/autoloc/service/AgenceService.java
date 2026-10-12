@@ -29,7 +29,12 @@ public class AgenceService implements IagenceService {
 
     @Override
     public Agence retrieveAgence(Long idAgence) {
-        return agenceRepo.findById(idAgence).orElse(null);
+        return retrieveById(idAgence);
+    }
+
+    @Override
+    public Agence retrieveById(Long id) {
+        return agenceRepo.findById(id).orElse(null);
     }
 
     @Override

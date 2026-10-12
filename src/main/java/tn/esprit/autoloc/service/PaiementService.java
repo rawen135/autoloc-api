@@ -29,7 +29,12 @@ public class PaiementService implements IPaiementService {
 
     @Override
     public Paiement retrievePaiement(Long idPaiement) {
-        return paiementRepo.findById(idPaiement).orElse(null);
+        return retrieveById(idPaiement);
+    }
+
+    @Override
+    public Paiement retrieveById(Long id) {
+        return paiementRepo.findById(id).orElse(null);
     }
 
     @Override

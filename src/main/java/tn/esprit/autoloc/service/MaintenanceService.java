@@ -29,7 +29,12 @@ public class MaintenanceService implements IMaintenanceService {
 
     @Override
     public Maintenance retrieveMaintenance(Long idMaintenance) {
-        return maintenanceRepo.findById(idMaintenance).orElse(null);
+        return retrieveById(idMaintenance);
+    }
+
+    @Override
+    public Maintenance retrieveById(Long id) {
+        return maintenanceRepo.findById(id).orElse(null);
     }
 
     @Override
