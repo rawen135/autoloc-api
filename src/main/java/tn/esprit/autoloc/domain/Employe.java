@@ -36,7 +36,7 @@ public class Employe {
     @Column(nullable = false)
     private LocalDate dateEmbauche;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "agence_id", nullable = false)
+    @ManyToOne(optional = true)
+    @JoinColumn(name = "agence_id", nullable = true)
     private Agence agence;
 }
