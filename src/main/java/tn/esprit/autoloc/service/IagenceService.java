@@ -12,4 +12,5 @@ public interface IagenceService {
     Agence retrieveById(Long id);
     void removeAgence(Long idAgence);
     List<Agence> addAgences(List<Agence> agences);
+    List<Agence> rechercherParVille(String ville);
 }

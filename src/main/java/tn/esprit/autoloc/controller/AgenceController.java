@@ -23,6 +23,11 @@ public class AgenceController {
         return agenceService.retrieveAllAgences();
     }
 
+    @GetMapping("/search/ville")
+    public List<Agence> rechercherParVille(@RequestParam String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
     @GetMapping("/getAgenceId/{ida}")
     public Agence getAgenceById(@PathVariable long ida) {
         return agenceService.retrieveAgence(ida);

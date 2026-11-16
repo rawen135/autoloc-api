@@ -2,9 +2,11 @@ package tn.esprit.autoloc.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -21,6 +23,36 @@ public class VehiculeController {
     @GetMapping("/getVehicules")
     public List<Vehicule> getAllVehicules() {
         return vehiculeService.retrieveAllVehicules();
+    }
+
+    @GetMapping("/search/marque")
+    public List<Vehicule> rechercherParMarque(@RequestParam String marque) {
+        return vehiculeService.rechercherParMarque(marque);
+    }
+
+    @GetMapping("/search/marque-contient")
+    public List<Vehicule> rechercherParMarqueContenant(@RequestParam String texte) {
+        return vehiculeService.rechercherParMarqueContenant(texte);
+    }
+
+    @GetMapping("/search/categorie")
+    public List<Vehicule> rechercherParCategorie(@RequestParam CategorieVehicule categorie) {
+        return vehiculeService.rechercherParCategorie(categorie);
+    }
+
+    @GetMapping("/search/disponibles")
+    public List<Vehicule> rechercherDisponibles() {
+        return vehiculeService.rechercherDisponibles();
+    }
+
+    @GetMapping("/search/tarif-superieur")
+    public List<Vehicule> rechercherParTarifSuperieurA(@RequestParam BigDecimal tarif) {
+        return vehiculeService.rechercherParTarifSuperieurA(tarif);
+    }
+
+    @GetMapping("/search/marque-disponible")
+    public List<Vehicule> rechercherDisponiblesParMarque(@RequestParam String marque) {
+        return vehiculeService.rechercherDisponiblesParMarque(marque);
     }
 
     @GetMapping("/getVehiculeId/{idv}")

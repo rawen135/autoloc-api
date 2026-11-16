@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -15,4 +17,10 @@ public interface IVehiculeService {
     Vehicule affecterVehicule(Long idVehicule, Long idAgence);
     Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+    List<Vehicule> rechercherParMarque(String marque);
+    List<Vehicule> rechercherParMarqueContenant(String texte);
+    List<Vehicule> rechercherParCategorie(CategorieVehicule categorie);
+    List<Vehicule> rechercherDisponibles();
+    List<Vehicule> rechercherParTarifSuperieurA(BigDecimal tarif);
+    List<Vehicule> rechercherDisponiblesParMarque(String marque);
 }
