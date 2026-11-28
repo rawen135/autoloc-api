@@ -2,8 +2,8 @@ package tn.esprit.autoloc.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.service.IclientService;
+import tn.esprit.autoloc.web.dto.ClientDTO;
 
 import java.util.List;
 
@@ -13,18 +13,17 @@ import java.util.List;
 public class ClientController {
     private final IclientService ic;
     @PostMapping("/addClient")
-    public Client addClient(@RequestBody Client c)
+    public ClientDTO addClient(@RequestBody ClientDTO client)
     {
-
-        return ic.addClient(c);
+        return ic.addClient(client);
     }
     @GetMapping("/getClients")
-    public List<Client> getAllClients()
+    public List<ClientDTO> getAllClients()
     {
         return ic.retrieveAllClients();
     }
     @GetMapping("/getClientId/{idc}")
-    public Client getclientbyid(@PathVariable long idc)
+    public ClientDTO getclientbyid(@PathVariable long idc)
     {
         return ic.retrieveClient(idc);
     }
@@ -36,9 +35,9 @@ public class ClientController {
     }
 
     @PutMapping("/updateClient")
-    public Client updateClient (@RequestBody Client c)
+    public ClientDTO updateClient (@RequestBody ClientDTO client)
     {
-        return ic.updateClient(c);
+        return ic.updateClient(client);
     }
 
 
